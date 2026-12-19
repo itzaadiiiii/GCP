@@ -1,3 +1,5 @@
+#A common real-time enterprise pattern is event-driven remediation: a monitoring or audit alert lands on Pub/Sub, a Python consumer on Cloud Run (or Cloud Run functions) validates #the payload, checks the affected Cloud Storage bucket, logs an audit record, and optionally notifies Slack/PagerDut
+
 import base64
 import json
 import os
