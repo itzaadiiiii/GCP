@@ -62,3 +62,6 @@ async def handle_alert(request: Request):
         bucket.set_iam_policy(iam_policy)
 
     return {"status": "remediated" if not DRY_RUN else "flagged", "bucket": bucket_name}
+
+# Q. What does above code does?
+# It runs a FastAPI webhook that receives a **Pub/Sub** alert, checks a **Cloud Storage** bucket's IAM policy for `allUsers` or `allAuthenticatedUsers`, logs a warning to **Cloud Logging**, and removes public bindings only when `DRY_RUN=false`.
